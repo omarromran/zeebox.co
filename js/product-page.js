@@ -9,8 +9,12 @@ if (!product) { document.title = "Product not found | Zee Box"; $(".product-page
 else {
   document.title = `${product.name} | Zee Box`;
   const image = $("[data-product-image]");
+  const galleryElement = $("[data-product-gallery]");
   const gallery = product.gallery?.length ? product.gallery : [product.image];
   let galleryIndex = 0;
+  let swipeStartX = 0;
+  let swipeStartY = 0;
+  let swipePointerId = null;
   gallery.slice(1).forEach(src => { const preload = new Image(); preload.src = src; });
   const show = index => { galleryIndex = (index + gallery.length) % gallery.length; image.classList.add("is-changing"); image.onload = () => image.classList.remove("is-changing"); image.src = gallery[galleryIndex]; $("[data-gallery-dots]").innerHTML = gallery.map((_, i) => `<button type="button" data-gallery-dot="${i}" class="${i === galleryIndex ? "is-active" : ""}" aria-label="Show image ${i + 1}"></button>`).join(""); };
   $("[data-product-name]").textContent = product.name;
@@ -20,6 +24,22 @@ else {
   $("[data-gallery-prev]").onclick = () => show(galleryIndex - 1);
   $("[data-gallery-next]").onclick = () => show(galleryIndex + 1);
   $("[data-gallery-dots]").onclick = event => { if (event.target.dataset.galleryDot !== undefined) show(Number(event.target.dataset.galleryDot)); };
+  galleryElement?.addEventListener("pointerdown", event => {
+    if (event.target.closest("button")) return;
+    swipeStartX = event.clientX;
+    swipeStartY = event.clientY;
+    swipePointerId = event.pointerId;
+    galleryElement.setPointerCapture?.(event.pointerId);
+  });
+  galleryElement?.addEventListener("pointerup", event => {
+    if (event.pointerId !== swipePointerId) return;
+    const deltaX = event.clientX - swipeStartX;
+    const deltaY = event.clientY - swipeStartY;
+    swipePointerId = null;
+    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+    show(galleryIndex + (deltaX < 0 ? 1 : -1));
+  });
+  galleryElement?.addEventListener("pointercancel", () => { swipePointerId = null; });
 
   const renderFields = () => {
     const quantity = Number($("[data-box-qty-value]").textContent);
