@@ -1,97 +1,49 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#3a200d">
+  <meta name="theme-color" content="#3b2117">
   <meta name="description" content="Freshly baked Zee Box brownies in Cairo.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Brownies. That's it. | Zee Box">
-  <meta property="og:description" content="Good chocolate.">
-  <meta property="og:url" content="https://omarromran.github.io/zeebox.co/">
-  <meta property="og:image" content="https://omarromran.github.io/zeebox.co/assets/brand/social-preview.jpg?v=3">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Zee Box logo">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Brownies. That's it. | Zee Box">
-  <meta name="twitter:image" content="https://omarromran.github.io/zeebox.co/assets/brand/social-preview.jpg?v=3">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <title>Brownies. That's it. | Zee Box</title>
   <link rel="icon" href="assets/brand/logo.jpg">
-  <link rel="preload" as="image" href="assets/optimized/product 1.jpg" fetchpriority="high">
-  <link rel="prefetch" href="product.html?product=yin-yang-box" as="document">
-  <link rel="prefetch" href="checkout.html" as="document">
-  <link rel="stylesheet" href="css/styles.css?v=announcement-fix-2">
+  <link rel="preload" as="image" href="assets/hero-brownie-stack.png" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css?v=redesign-1">
+  <style>.mobile-menu[hidden]{display:none!important}.brand,.footer-top img{border-radius:50%;overflow:hidden}.brand{background:var(--paper)}.brand img{width:100%;height:100%;object-fit:cover;transform:scale(1.65)}.footer-top img{object-fit:cover;filter:none}.footer-top{cursor:pointer}.product-image[data-swipe-gallery]{touch-action:pan-y;cursor:grab}.product-image[data-swipe-gallery]:active{cursor:grabbing}.swipe-hint{position:absolute;right:10px;bottom:10px;padding:4px 8px;border-radius:999px;background:rgba(255,250,241,.85);color:var(--ink-soft);font-size:10px;opacity:.85;pointer-events:none}</style>
 </head>
-
 <body data-page="home">
   <header class="site-header">
-    <a class="brand" href="#top"><img src="assets/brand/logo.jpg" alt="Zee Box"></a>
+    <a class="brand" href="#top" aria-label="Zee Box home"><img src="assets/brand/logo.jpg" alt="Zee Box"></a>
+    <nav class="desktop-nav" aria-label="Primary navigation"><a href="#top">Home</a><a href="#product">Our Brownies</a></nav>
     <div class="header-actions">
-      <a class="instagram-button" href="https://www.instagram.com/zeebox.co/" target="_blank" rel="noreferrer"><svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-      <button class="cart-trigger" data-open-cart>Cart <b data-cart-count>0</b></button>
+      <a class="instagram-button" href="https://www.instagram.com/zeebox.co/" target="_blank" rel="noreferrer" aria-label="Zee Box on Instagram"><span>Instagram</span></a>
+      <button class="cart-trigger" data-open-cart aria-label="Open cart"><span class="cart-label">Cart</span><span class="cart-icon" aria-hidden="true"></span><b data-cart-count>0</b></button>
+      <button class="menu-trigger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
-  <div class="announcement-bar" role="note">Need them today? Same-day orders are available when placed before 7:00 AM
-    <br>
-    Delivery via Uber · Delivery fees paid by the customer
-  </div>
+  <div class="mobile-menu" hidden><a href="#top">Home</a><a href="#product">Our Brownies</a><a href="https://www.instagram.com/zeebox.co/" target="_blank" rel="noreferrer">Instagram</a><a href="https://wa.me/201010427376" target="_blank" rel="noreferrer">WhatsApp</a></div>
+  <div class="announcement-bar" role="note"><strong>Same-day orders</strong> available when placed before 7:00 AM <span>·</span> Delivery via Uber</div>
   <main id="top">
     <section class="hero">
-      <div class="hero-media">
-        <div class="hero-image"><img class="hero-brownies" src="assets/hero-brownie-stack.png" alt="Freshly baked brownies"></div>
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata"
-          poster="assets/optimized/product 1.jpg" aria-hidden="true">
-          <source src="assets/video/hero-brownies-optimized.mp4" type="video/mp4">
-        </video>
-      </div>
       <div class="hero-copy">
+        <p class="eyebrow">Zee Box · Cairo</p>
         <h1>Brownies.<br><em>That's it.</em></h1>
-        <a class="button button-light" href="#product"><svg class="brownie-menu-icon" viewBox="0 0 64 48" aria-hidden="true"><path d="m8 13 25-8 23 8-24 9z"/><path d="M8 13v20l24 9V22M56 13v20l-24 9"/><path d="m15 14 4-1 3 2 4-2 4 2 4-2 4 2 4-2 5 2"/><path d="M16 24v6m8-4v7m9-4v6m9-5v6m8-7v5"/></svg><span>Our menu</span></a>
+        <p class="hero-note">Rich, fudgy, and made with love. Zee Box is all about simple, delicious brownies that make your day better.</p>
+        <a class="button button-dark" href="#product">Explore our brownies <span aria-hidden="true">→</span></a>
+        <p class="hero-signoff">Good things are baked.</p>
       </div>
+      <div class="hero-media"><div class="hero-orbit" aria-hidden="true"></div><img class="hero-brownies" src="assets/hero-brownie-stack.png" alt="A stack of rich, fudgy brownies"></div>
+      <div class="hero-stamp" aria-hidden="true">freshly<br>baked</div>
     </section>
+    <section class="trust-row" aria-label="Zee Box qualities"><span>✦ Freshly baked</span><span>✦ Premium ingredients</span><span>✦ Made with love</span></section>
     <section class="menu-section" id="product">
-      <div class="section-heading"><span aria-hidden="true"></span><h2>Our Brownies</h2><span aria-hidden="true"></span></div>
+      <div class="section-heading"><div><p class="eyebrow">Pick your happiness</p><h2>Our Brownies</h2></div><p>Choose your box, pick your favourites,<br>we'll handle the rest.</p></div>
       <div class="product-grid" data-products></div>
     </section>
-    <section class="about-band" id="about">
-      <p class="eyebrow">Zee Box</p>
-      <h2>Brownies. That's it.</h2>
-      <p>Made for brownie people.</p>
-    </section>
   </main>
-  <footer class="site-footer" id="contact">
-    <div class="footer-top">
-      <img src="assets/brand/logo.jpg" alt="Zee Box">
-      <p>Brownies. That's it.</p>
-      <div class="footer-links">
-        <a href="https://www.instagram.com/zeebox.co/" target="_blank">Instagram</a>
-        <a href="https://wa.me/201010427376" target="_blank">WhatsApp</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom"><span>Made for brownie people.
-
-      </span></div>
-  </footer>
-  <div class="drawer-backdrop" data-close-cart></div>
-  <aside class="cart-drawer" aria-label="Shopping cart">
-    <div class="drawer-head">
-      <h2>Your cart</h2>
-      <button class="icon-button" data-close-cart aria-label="Close cart">Close</button>
-    </div>
-    <p class="cart-status" role="status" aria-live="polite"></p>
-    <div data-cart-content></div>
-  </aside>
-  <script src="js/config.js?v=whatsapp-fix" defer></script>
-  <script src="js/products.js?v=refactor-2" defer></script>
-  <script src="js/cart.js?v=refactor-2" defer></script>
-  <script src="js/app.js?v=refactor-2" defer></script>
-  <script src="js/background-icons.js" defer></script>
+  <footer class="site-footer"><a class="footer-top" href="#top" aria-label="Back to Zee Box home"><img src="assets/brand/logo.jpg" alt="Zee Box"><div><p>Brownies. That's it.</p><small>Made for brownie people.</small></div></a><div class="footer-links"><a href="https://www.instagram.com/zeebox.co/" target="_blank" rel="noreferrer">Instagram</a><a href="https://wa.me/201010427376" target="_blank" rel="noreferrer">WhatsApp</a></div></footer>
+  <nav class="bottom-nav" aria-label="Mobile navigation"><a href="#top"><span>⌂</span>Home</a><a href="#product"><span>▦</span>Menu</a><button type="button" data-open-cart><span class="cart-symbol">＋<b data-cart-count>0</b></span>Cart</button></nav>
+  <div class="drawer-backdrop" data-close-cart></div><aside class="cart-drawer" aria-label="Shopping cart"><div class="drawer-head"><div><p class="eyebrow">Your picks</p><h2>Your cart</h2></div><button class="icon-button" data-close-cart aria-label="Close cart">×</button></div><p class="cart-status" role="status" aria-live="polite"></p><div data-cart-content></div></aside>
+  <script src="js/config.js?v=redesign-1" defer></script><script src="js/products.js?v=redesign-1" defer></script><script src="js/cart.js?v=redesign-1" defer></script><script src="js/app.js?v=redesign-1" defer></script><script src="js/background-icons.js?v=christmas-1" defer></script>
 </body>
 </html>
-

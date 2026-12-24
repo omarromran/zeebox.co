@@ -1,4 +1,4 @@
-const ICON_CONFIG={home:{seed:4721,count:40,pool:["tree","tree","tree","tree","snowflake","snowflake","candy-cane","candy-cane","candy-cane","candy-cane","gingerbread","gingerbread","ornament","ornament","star","star","ice","chocolate","santa-hat"],min:24,max:44},product:{seed:8127,count:18,pool:["tree","tree","candy-cane","candy-cane","ice","ice","snowflake","snowflake","santa-hat","santa-hat","chocolate","chocolate"],min:22,max:37},checkout:{seed:1943,count:11,pool:["tree","candy-cane","snowflake","snowflake","ice","ice","chocolate","santa-hat"],min:19,max:31}};
+const ICON_CONFIG={home:{seed:4721,count:22,pool:["tree","tree","tree","candy-cane","candy-cane","chocolate","chocolate","snowflake","snowflake"],min:22,max:38},product:{seed:8127,count:10,pool:["tree","candy-cane","chocolate","snowflake"],min:20,max:32},checkout:{seed:1943,count:8,pool:["tree","candy-cane","chocolate","snowflake"],min:18,max:28}};
 const pageType=document.body.dataset.page||"home";
 const config=ICON_CONFIG[pageType]||ICON_CONFIG.home;
 const random=(()=>{let seed=config.seed;return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};})();
