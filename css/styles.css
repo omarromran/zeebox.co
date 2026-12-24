@@ -37,7 +37,7 @@ main{padding-top:114px}
 .bottom-nav{position:fixed!important;z-index:28!important}
 .site-header{position:fixed!important;inset:0 0 auto!important;z-index:1000!important;background:rgba(248,237,221,.98)!important}
 .announcement-bar{position:fixed!important;z-index:999!important;background:rgba(234,216,189,.98)!important}
-.hero-visual{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}.hero-visual .hero-signoff{margin:4px 0 0;align-self:center}.hero-orbit{display:none}
+.hero-visual{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}.hero-visual .hero-signoff{margin:-8px 0 0;align-self:center;transform:rotate(-3deg)}.hero-orbit{display:none}
 .product-page-body .seasonal-icons{opacity:.1}
 @media(max-width:800px){
   .site-header{height:78px;padding:10px 16px;gap:10px}
@@ -78,13 +78,14 @@ main{padding-top:114px}
   .hero-note{font-size:13px;line-height:1.45;margin-bottom:18px}
   .hero .button{width:100%;min-height:44px;padding:10px 12px;font-size:12px;gap:6px}
   .hero-signoff{font-size:20px;margin:2px 0 0;white-space:nowrap}
-  .hero-visual .hero-signoff{width:100%;font-size:16px;line-height:1;text-align:center;white-space:normal;transform:none;margin-top:4px}
+  .hero-visual .hero-signoff{width:100%;font-size:17px;line-height:1;text-align:center;white-space:normal;transform:none;margin-top:-2px}
   .hero-media{min-height:250px;margin:0;align-self:center}
   .hero-brownies{width:118%;max-width:none;margin-left:-6%}
   .hero-orbit{width:122%;}
   .hero-stamp{top:6%;right:-2%;width:58px;height:58px;font-size:14px}
 }
 @media(max-width:350px){.hero{grid-template-columns:minmax(0,1.08fr) minmax(124px,.92fr);padding-inline:12px}.hero h1{font-size:2.15rem}.hero-note{font-size:12px}.hero-brownies{width:118%}.hero-signoff{font-size:18px}}
+@media(max-width:430px){.product-grid{grid-template-columns:1fr;gap:16px}}
 .bottom-nav{display:none!important}
 input[type="radio"]{accent-color:var(--accent)}
 .product-page-body .box-count button{color:var(--accent)}
