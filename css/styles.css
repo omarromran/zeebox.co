@@ -86,3 +86,7 @@ main{padding-top:114px}
 }
 @media(max-width:350px){.hero{grid-template-columns:minmax(0,1.08fr) minmax(124px,.92fr);padding-inline:12px}.hero h1{font-size:2.15rem}.hero-note{font-size:12px}.hero-brownies{width:118%}.hero-signoff{font-size:18px}}
 .bottom-nav{display:none!important}
+input[type="radio"]{accent-color:var(--accent)}
+.product-page-body .box-count button{color:var(--accent)}
+.product-page-body .box-count button:hover{background:var(--peach);color:var(--ink)}
+.product-page-body .icon-button{display:grid;place-items:center;flex:0 0 44px;padding:0;color:var(--ink);font-size:28px;line-height:1}
