@@ -37,3 +37,19 @@ main{padding-top:114px}
 .bottom-nav{position:fixed!important;z-index:28!important}
 .site-header{position:fixed!important;inset:0 0 auto!important;z-index:1000!important;background:rgba(248,237,221,.98)!important}
 .announcement-bar{position:fixed!important;z-index:999!important;background:rgba(234,216,189,.98)!important}
+@media(max-width:800px){
+  .site-header{height:78px;padding:10px 16px;gap:10px}
+  .brand{width:52px;height:52px;flex:0 0 52px}
+  .header-actions{margin-left:auto;gap:8px}
+  .cart-trigger{min-width:62px;justify-content:center;padding:8px 10px}
+  .cart-icon{font-size:0}
+  .cart-icon:before{content:"Cart";font-size:13px}
+  .menu-trigger{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  .menu-trigger span{margin:3px auto}
+  .mobile-menu{z-index:999!important}
+  .announcement-bar{min-height:48px;padding:9px 16px;font-size:12px;line-height:1.35}
+  main{padding-bottom:92px}
+  .hero{padding:44px 20px 52px}
+  .hero-media{min-height:320px;margin-top:10px}
+  .hero-brownies{width:108%}
+}
