@@ -53,3 +53,17 @@ main{padding-top:114px}
   .hero-media{min-height:320px;margin-top:10px}
   .hero-brownies{width:108%}
 }
+@media(max-width:800px){
+  html,body{overflow-x:hidden}
+  .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(135px,.92fr);align-items:center;gap:6px;min-height:390px;padding:28px 16px 36px;overflow:hidden}
+  .hero-copy{min-width:0;padding:0;align-self:center}
+  .hero h1{font-size:clamp(2.35rem,11.5vw,3.6rem);line-height:.93;margin-bottom:16px}
+  .hero-note{font-size:13px;line-height:1.45;margin-bottom:18px}
+  .hero .button{width:100%;min-height:44px;padding:10px 12px;font-size:12px;gap:6px}
+  .hero-signoff{font-size:20px;margin-top:20px;white-space:nowrap}
+  .hero-media{min-height:250px;margin:0;align-self:center}
+  .hero-brownies{width:118%;max-width:none;margin-left:-6%}
+  .hero-orbit{width:122%;}
+  .hero-stamp{top:6%;right:-2%;width:58px;height:58px;font-size:14px}
+}
+@media(max-width:350px){.hero{grid-template-columns:minmax(0,1.08fr) minmax(124px,.92fr);padding-inline:12px}.hero h1{font-size:2.15rem}.hero-note{font-size:12px}.hero-brownies{width:118%}.hero-signoff{font-size:18px}}
