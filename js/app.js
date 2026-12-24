@@ -9,9 +9,8 @@ function renderProducts() {
   grid.innerHTML = PRODUCTS.filter(product => product.available).map(product => `
     <article class="product-card" data-product-id="${product.id}">
       <a class="product-photo-link" href="product.html?slug=${encodeURIComponent(product.slug)}" aria-label="View ${escapeHtml(product.name)}">
-        <div class="product-image" data-swipe-gallery>
+        <div class="product-image">
           <img src="${product.gallery[0]}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">
-          <span class="swipe-hint" aria-hidden="true">Swipe</span>
         </div>
       </a>
       <button class="add-button" type="button" data-add-card>Add to cart</button>
@@ -25,18 +24,6 @@ function renderProducts() {
 
   grid.querySelectorAll(".product-card").forEach(card => {
     const product = getProduct(card.dataset.productId);
-    const gallery = card.querySelector("[data-swipe-gallery]");
-    const image = gallery.querySelector("img");
-    let index = 0, startX = 0, startY = 0, deltaX = 0, swiping = false, suppressClick = false;
-    const reset = () => { image.style.transition = "transform 220ms cubic-bezier(.22,.8,.24,1)"; image.style.transform = "translate3d(0,0,0) scale(1)"; };
-    const show = step => { index = (index + step + product.gallery.length) % product.gallery.length; image.style.transition = "none"; image.src = product.gallery[index]; reset(); };
-    const setOffset = value => { image.style.transform = `translate3d(${value}px,0,0) scale(1.03)`; };
-    product.gallery.slice(1).forEach(src => { const preload = new Image(); preload.src = src; });
-    gallery.addEventListener("pointerdown", event => { startX = event.clientX; startY = event.clientY; deltaX = 0; swiping = false; suppressClick = false; image.style.transition = "none"; gallery.setPointerCapture?.(event.pointerId); });
-    gallery.addEventListener("pointermove", event => { deltaX = event.clientX - startX; const deltaY = event.clientY - startY; if (Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY)) { swiping = true; event.preventDefault(); setOffset(Math.max(-90, Math.min(90, deltaX))); } });
-    gallery.addEventListener("pointerup", event => { if (!swiping) { reset(); return; } event.preventDefault(); event.stopPropagation(); suppressClick = true; const direction = deltaX < 0 ? 1 : -1; image.style.transition = "transform 160ms ease-out"; setOffset(direction < 0 ? 90 : -90); window.setTimeout(() => show(direction), 120); window.setTimeout(() => { suppressClick = false; }, 300); });
-    gallery.addEventListener("pointercancel", () => { swiping = false; reset(); });
-    gallery.addEventListener("click", event => { if (suppressClick) { event.preventDefault(); event.stopPropagation(); } });
     card.querySelector("[data-add-card]").onclick = () => Cart.addBoxes(product.id, [{ message: "", addOns: [] }]);
   });
 }
