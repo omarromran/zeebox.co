@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#3a200d">
   <meta name="description" content="Freshly baked Zee Box brownies in Cairo.">
   <meta property="og:type" content="website">
@@ -28,14 +28,13 @@
   <link rel="stylesheet" href="css/styles.css?v=announcement-fix-2">
 </head>
 
-<body>
+<body data-page="home">
   <header class="site-header">
     <a class="brand" href="#top"><img src="assets/brand/logo.jpg" alt="Zee Box"></a>
-    <nav class="desktop-nav">
-      <a href="#product">Menu</a>
-      <a href="https://www.instagram.com/zeebox.co/" target="_blank" rel="noreferrer">Instagram</a>
-    </nav>
-    <button class="cart-trigger" data-open-cart>Cart <b data-cart-count>0</b></button>
+    <div class="header-actions">
+      <a class="instagram-button" href="https://www.instagram.com/zeebox.co/" target="_blank" rel="noreferrer"><svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+      <button class="cart-trigger" data-open-cart>Cart <b data-cart-count>0</b></button>
+    </div>
   </header>
   <div class="announcement-bar" role="note">Need them today? Same-day orders are available when placed before 7:00 AM
     <br>
@@ -44,30 +43,28 @@
   <main id="top">
     <section class="hero">
       <div class="hero-media">
-        <div class="hero-image"></div>
+        <div class="hero-image"><img class="hero-brownies" src="assets/hero-brownie-stack.png" alt="Freshly baked brownies"></div>
         <video class="hero-video" autoplay muted loop playsinline preload="metadata"
           poster="assets/optimized/product 1.jpg" aria-hidden="true">
           <source src="assets/video/hero-brownies-optimized.mp4" type="video/mp4">
         </video>
       </div>
       <div class="hero-copy">
-        <p class="eyebrow">Zee Box - Cairo</p>
         <h1>Brownies.<br><em>That's it.</em></h1>
-        <a class="button button-light" href="#product">Order now</a>
+        <a class="button button-light" href="#product"><svg class="brownie-menu-icon" viewBox="0 0 64 48" aria-hidden="true"><path d="m8 13 25-8 23 8-24 9z"/><path d="M8 13v20l24 9V22M56 13v20l-24 9"/><path d="m15 14 4-1 3 2 4-2 4 2 4-2 4 2 4-2 5 2"/><path d="M16 24v6m8-4v7m9-4v6m9-5v6m8-7v5"/></svg><span>Our menu</span></a>
       </div>
     </section>
-    <section class="menu-section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">The menu</p>
-          <h2>Pick your<br><em>box.</em></h2>
-        </div>
-        <p class="section-aside">One box.<br>Freshly baked.</p>
-      </div>
-      <div class="product-grid" id="product" data-products></div>
+    <section class="menu-section" id="product">
+      <div class="section-heading"><span aria-hidden="true"></span><h2>Our Brownies</h2><span aria-hidden="true"></span></div>
+      <div class="product-grid" data-products></div>
+    </section>
+    <section class="about-band" id="about">
+      <p class="eyebrow">Zee Box</p>
+      <h2>Brownies. That's it.</h2>
+      <p>Made for brownie people.</p>
     </section>
   </main>
-  <footer class="site-footer">
+  <footer class="site-footer" id="contact">
     <div class="footer-top">
       <img src="assets/brand/logo.jpg" alt="Zee Box">
       <p>Brownies. That's it.</p>
@@ -94,6 +91,7 @@
   <script src="js/products.js?v=refactor-2" defer></script>
   <script src="js/cart.js?v=refactor-2" defer></script>
   <script src="js/app.js?v=refactor-2" defer></script>
+  <script src="js/background-icons.js" defer></script>
 </body>
 
 </html>
