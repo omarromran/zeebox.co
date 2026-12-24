@@ -117,9 +117,12 @@ body{background:var(--cream-100)}
 .qty{align-items:center;gap:8px}
 .qty button:not(.remove){display:grid;place-items:center;width:42px;min-width:42px;height:42px;padding:0;border:1px solid var(--kraft-300);font-size:20px;font-weight:700;line-height:1}
 .qty span{min-width:42px;text-align:center;font-size:14px}
-.delivery-policy{margin:24px 0;padding:16px 18px;background:var(--white-choc-50);border-left:4px solid var(--caramel-500);color:var(--cocoa-700);font-size:14px}
+.checkout-helper{margin:20px 0 12px;color:var(--cocoa-700)}
+.delivery-policy{margin:12px 0 24px;padding:14px 16px;background:var(--white-choc-50);border-left:4px solid var(--caramel-500);color:var(--cocoa-700);font-size:14px}
+.delivery-policy summary{cursor:pointer;color:var(--cocoa-900);font-weight:700}
 .delivery-policy strong{display:block;margin-bottom:6px;color:var(--cocoa-900)}
 .delivery-policy p{margin:4px 0}
+.optional{font-weight:400;color:var(--cocoa-700);font-size:12px}
 .instapay-box{margin:0 0 24px;padding:16px 18px;background:var(--white-choc-50);border:1px solid var(--kraft-300);border-radius:var(--radius)}
 .instapay-box p{margin:0 0 8px;color:var(--cocoa-700);font-size:14px}
 .instapay-box a{display:inline-block;margin-bottom:12px;color:var(--caramel-500);font-weight:700;text-decoration:underline}

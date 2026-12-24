@@ -15,7 +15,7 @@
 
 <body>
   <header class="site-header"><a class="brand" href="index.html"><img src="assets/brand/logo.jpg" alt="Zee Box"></a>
-    <div class="checkout-header-actions"><a class="button" href="product.html?cart=open">Back to cart</a><a
+    <div class="checkout-header-actions"><a class="button" href="index.html?cart=open">Back to cart</a><a
         class="button" href="index.html">Back to menu</a></div>
   </header>
   <main class="checkout-page">
@@ -27,31 +27,26 @@
         </div>
       </div>
       <div data-summary></div>
-      <div class="delivery-policy" role="note"><strong>Delivery &amp; payment policy</strong>
-        <p>Please order 24 hours ahead so we can prepare your brownies fresh.</p>
-        <p>Need them today? Order before 7:00 AM for same-day delivery. Later orders arrive the following day.</p>
+      <p class="checkout-helper">Send your order in one tap. We’ll confirm availability with you on WhatsApp.</p>
+      <details class="delivery-policy">
+        <summary>Delivery &amp; payment details</summary>
+        <p>Order 24 hours ahead for fresh brownies. For same-day delivery, order before 7:00 AM.</p>
         <p>Uber delivery is available; the customer pays the delivery fee.</p>
-        <p>A 50% InstaPay deposit is required 24 hours before pickup.</p>
-        <p><a href="https://ipn.eg/S/zeina.fawzy.ahly/instapay/0zRVbP" target="_blank" rel="noopener"><strong>Pay via
-              InstaPay: zeina.fawzy.ahly@instapay</strong></a></p>
-        <p>After paying, attach your receipt screenshot in WhatsApp with your order details.</p>
-      </div>
+        <p>After confirmation, pay the 50% deposit via InstaPay and send us the receipt.</p>
+        <p><a href="https://ipn.eg/S/zeina.fawzy.ahly/instapay/0zRVbP" target="_blank" rel="noopener"><strong>InstaPay: zeina.fawzy.ahly@instapay</strong></a></p>
+      </details>
       <form id="checkout-form" novalidate>
         <p class="form-label">Your details</p>
         <div class="form-grid">
-          <label>Full name *<input name="name" autocomplete="name" required></label><label>Email *<input name="email"
-              type="email" autocomplete="email" required></label>
-          <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label><label>Governorate
-            *<input name="governorate" value="Cairo" autocomplete="address-level1" required></label>
-          <label>Area *<input name="area" autocomplete="address-level2" required></label><label>Street *<input
-              name="street" autocomplete="street-address" required></label>
-          <label>Building number *<input name="building" inputmode="numeric" required></label><label>Floor *<input
-              name="floor" inputmode="numeric" required></label>
-          <label>Apartment number *<input name="apartment" inputmode="numeric" required></label><label
-            class="full">Delivery notes<textarea name="notes" rows="3"></textarea></label>
+          <label>Full name *<input name="name" autocomplete="name" required></label>
+          <label>WhatsApp number *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+          <label>Area *<input name="area" autocomplete="address-level2" placeholder="e.g. Maadi" required></label>
+          <label class="full">Delivery address *<textarea name="address" rows="2" autocomplete="street-address" placeholder="Street, building, floor, apartment" required></textarea></label>
+          <label class="full">Delivery notes <span class="optional">(optional)</span><textarea name="notes" rows="2" placeholder="Landmark, preferred time, or anything we should know"></textarea></label>
         </div>
         <p class="form-error" data-form-error></p>
-        <button class="button button-dark checkout-submit" type="submit">Order via WhatsApp</button>
+        <button class="button button-dark checkout-submit" type="submit">Send order on WhatsApp</button>
+        <p class="checkout-footnote">Your order is a request until Zee Box confirms it on WhatsApp.</p>
       </form>
     </section>
   </main>

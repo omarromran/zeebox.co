@@ -16,15 +16,15 @@ $("#checkout-form").onsubmit = event => {
   const form = event.target, data = Object.fromEntries(new FormData(form)), error = $("[data-form-error]");
   if (!orderBoxes.length) { error.textContent = "Your cart is empty. Please add a box first."; return; }
   if (!form.checkValidity()) { error.textContent = "Please complete all required fields."; form.reportValidity(); return; }
-  const address = [data.governorate, data.area, data.street, "Building " + data.building, "Floor " + data.floor, "Apartment " + data.apartment].join(", ");
+  const address = [data.area, data.address].filter(Boolean).join(", ");
   const details = orderBoxes.map((box, index) =>
     box.product.name + "\nBox " + (index + 1) + ": " + (box.message || "No custom message") +
     (box.addOnItems.length ? "\nAdd-ons: " + box.addOnItems.map(addOn => addOn.name + " (+" + money(addOn.price) + ")").join(", ") : "") +
     "\nUnit price: " + money(box.product.price) + "\nLine total: " + money(Cart.itemTotal(box))
   ).join("\n\n");
   const subtotal = money(Cart.total());
-  const message = "NEW ZEEBOX ORDER\n\nCustomer Details\nName: " + data.name + "\nEmail: " + data.email + "\nPhone: " + data.phone +
-    "\nAddress: " + address + (data.notes ? "\nNotes: " + data.notes : "") + "\n\nORDER DETAILS\n" + details +
+  const message = "NEW ZEEBOX ORDER\n\nCustomer Details\nName: " + data.name + "\nWhatsApp: " + data.phone +
+    "\nArea: " + data.area + (address ? "\nAddress: " + address : "") + (data.notes ? "\nNotes: " + data.notes : "") + "\n\nORDER DETAILS\n" + details +
     "\n\nSubtotal: " + subtotal + "\nDelivery: To be confirmed and paid by customer\nTotal before delivery: " + subtotal +
     "\n\nPlease confirm availability and delivery details. This is a request and is not confirmed until Zee Box replies.";
   window.open("https://wa.me/" + BUSINESS_CONFIG.whatsapp + "?text=" + encodeURIComponent(message), "_blank");
