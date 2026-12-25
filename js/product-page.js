@@ -61,3 +61,6 @@ window.addEventListener("storage", event => { if (event.key === "zeebox-cart") {
 renderProductCart();
 $("[data-open-cart]")?.addEventListener("click", () => { renderProductCart(); $(".cart-drawer")?.classList.add("is-open"); $(".drawer-backdrop")?.classList.add("is-open"); });
 $$('[data-close-cart]').forEach(button => button.onclick = () => { $(".cart-drawer")?.classList.remove("is-open"); $(".drawer-backdrop")?.classList.remove("is-open"); });
+const decorateProductCart = () => { $$(".cart-item").forEach(item => { if (item.querySelector(".cart-remove")) return; const remove = document.createElement("button"); remove.type = "button"; remove.className = "cart-remove"; remove.textContent = "Remove"; remove.onclick = () => Cart.remove(item.dataset.uid); item.querySelector(".qty")?.after(remove); }); };
+decorateProductCart();
+new MutationObserver(decorateProductCart).observe($("[data-cart-content]") || document.body, { childList: true, subtree: true });

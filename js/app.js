@@ -24,7 +24,7 @@ function renderProducts() {
 
   grid.querySelectorAll(".product-card").forEach(card => {
     const product = getProduct(card.dataset.productId);
-    card.querySelector("[data-add-card]").onclick = () => Cart.addBoxes(product.id, [{ message: "", addOns: [] }]);
+    card.querySelector("[data-add-card]").onclick = event => { const button = event.currentTarget; Cart.addBoxes(product.id, [{ message: "", addOns: [] }]); button.textContent = "Added to cart"; window.setTimeout(() => { button.textContent = "Add to cart"; }, 1400); };
   });
 }
 
@@ -35,6 +35,7 @@ function renderCart() {
   const boxes = Cart.detailed();
   content.innerHTML = boxes.length ? `<div class="cart-items">${boxes.map(box => `<div class="cart-item" data-uid="${box.uid}"><img src="${box.product.image}" alt="${escapeHtml(box.product.name)}"><div><h3>${escapeHtml(box.product.name)}</h3><p>${box.product.pieces} brownies · ${money(box.product.price)}</p>${box.addOnItems.length ? `<p class="cart-addons">Add-ons: ${box.addOnItems.map(addOn => `${escapeHtml(addOn.name)} (+${money(addOn.price)})`).join(", ")}</p>` : ""}<label class="cart-customization">${box.message ? "Custom sentence" : "Add a custom sentence"}<input data-edit-sentence maxlength="${box.product.options?.maxMessageLength || 60}" value="${escapeHtml(box.message)}" placeholder="Optional"></label><div class="qty"><button type="button" data-qty="-1" aria-label="Remove one box">−</button><span>1 box</span><button type="button" data-qty="1" aria-label="Add one box">+</button></div></div><strong>${money(Cart.itemTotal(box))}</strong></div>`).join("")}</div><div class="cart-total"><span>${boxes.length} ${boxes.length === 1 ? "box" : "boxes"} · ${Cart.pieces()} brownies</span><strong>${money(Cart.total())}</strong></div><p class="delivery-note">Delivery fees not included</p><button type="button" class="button button-dark full-button" data-checkout>Checkout / Order on WhatsApp</button>` : `<div class="empty-cart"><h3>Your cart is waiting.</h3><p>Add a box of brownies and make it yours.</p></div>`;
   $$('[data-qty]').forEach(button => button.onclick = () => Cart.change(button.closest('[data-uid]').dataset.uid, Number(button.dataset.qty)));
+  $$('.cart-item').forEach(item => { const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'cart-remove'; remove.textContent = 'Remove'; remove.onclick = () => Cart.remove(item.dataset.uid); item.querySelector('.qty')?.after(remove); });
   $$('[data-edit-sentence]').forEach(input => input.onchange = () => Cart.update(input.closest('[data-uid]').dataset.uid, input.value));
   $("[data-checkout]")?.addEventListener("click", () => { location.href = "checkout.html"; });
 }
