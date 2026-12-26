@@ -105,6 +105,10 @@ input[type="radio"]{accent-color:var(--accent)}
 .gallery-stage.is-dragging{cursor:grabbing}
 .gallery-stage .product-page-image{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;box-shadow:none;transform:translate3d(0,0,0);will-change:transform;user-select:none;-webkit-user-drag:none}
 .gallery-stage .gallery-drag-image{visibility:hidden;pointer-events:none}
+.addon-toggle input[type="radio"]{display:block;width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:var(--accent)}
+.addon-toggle>span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;flex:1;line-height:1.3}
+.addon-toggle>span b{flex:0 0 auto;white-space:nowrap}
+@media(max-width:430px){.product-page-body .addon-toggle{gap:10px;padding:12px 14px}.product-page-body .addon-toggle>span{display:block}.product-page-body .addon-toggle>span b{display:block;margin-top:3px}}
 .product-card{align-self:start}
 .add-button{margin-top:10px}
 @media(max-width:430px){.add-button{margin-top:8px;margin-bottom:8px}.product-meta{padding-top:12px}}
