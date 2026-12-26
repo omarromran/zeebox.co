@@ -99,4 +99,13 @@ input[type="radio"]{accent-color:var(--accent)}
 @media(max-width:800px){.hero{min-height:calc(100svh - 126px)}}
 @media(max-width:430px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-card{border-radius:14px}.product-meta{padding:10px}.product-meta h3{font-size:15px;line-height:1.15}.product-meta strong{font-size:15px;margin-top:10px}.add-button{width:calc(100% - 16px);min-height:42px;margin:0 8px 8px;padding:8px 6px;font-size:12px}}
 @media(max-width:350px){.product-grid{grid-template-columns:1fr}}
+
+/* Photo-like product gallery drag track and clearer mobile card rhythm. */
+.gallery-stage{position:relative;overflow:hidden;aspect-ratio:1/1.02;border-radius:18px;box-shadow:var(--shadow);touch-action:pan-y;cursor:grab}
+.gallery-stage.is-dragging{cursor:grabbing}
+.gallery-stage .product-page-image{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;box-shadow:none;transform:translate3d(0,0,0);will-change:transform;user-select:none;-webkit-user-drag:none}
+.gallery-stage .gallery-drag-image{visibility:hidden;pointer-events:none}
+.product-card{align-self:start}
+.add-button{margin-top:10px}
+@media(max-width:430px){.add-button{margin-top:8px;margin-bottom:8px}.product-meta{padding-top:12px}}
 @media(max-width:800px){.hero{align-content:center}.hero-media{min-height:360px}.hero-brownies{width:132%}.trust-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:16px 12px;text-align:center;overflow:visible}.trust-row span{white-space:normal;font-size:10px;line-height:1.25}}

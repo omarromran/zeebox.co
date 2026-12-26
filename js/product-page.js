@@ -9,14 +9,57 @@ if (!product) { document.title = "Product not found | Zee Box"; $(".product-page
 else {
   document.title = `${product.name} | Zee Box`;
   const image = $("[data-product-image]");
+  const dragImage = $("[data-gallery-drag-image]");
+  const galleryStage = $("[data-gallery-stage]");
   const galleryElement = $("[data-product-gallery]");
   const gallery = product.gallery?.length ? product.gallery : [product.image];
   let galleryIndex = 0;
-  let swipeStartX = 0;
-  let swipeStartY = 0;
-  let swipePointerId = null;
+  let pointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let dragX = 0;
+  let dragDirection = 0;
+  let isDragging = false;
+  let isHorizontal = false;
   gallery.slice(1).forEach(src => { const preload = new Image(); preload.src = src; });
-  const show = index => { galleryIndex = (index + gallery.length) % gallery.length; image.classList.add("is-changing"); image.onload = () => image.classList.remove("is-changing"); image.src = gallery[galleryIndex]; $("[data-gallery-dots]").innerHTML = gallery.map((_, i) => `<button type="button" data-gallery-dot="${i}" class="${i === galleryIndex ? "is-active" : ""}" aria-label="Show image ${i + 1}"></button>`).join(""); };
+  const updateDots = () => { $("[data-gallery-dots]").innerHTML = gallery.map((_, i) => `<button type="button" data-gallery-dot="${i}" class="${i === galleryIndex ? "is-active" : ""}" aria-label="Show image ${i + 1}"></button>`).join(""); };
+  const resetTrack = () => {
+    image.style.transition = "none";
+    dragImage.style.transition = "none";
+    image.style.transform = "translate3d(0, 0, 0)";
+    dragImage.style.transform = "translate3d(0, 0, 0)";
+    dragImage.style.visibility = "hidden";
+  };
+  const show = index => {
+    galleryIndex = (index + gallery.length) % gallery.length;
+    image.src = gallery[galleryIndex];
+    image.alt = `${product.name} image ${galleryIndex + 1}`;
+    resetTrack();
+    updateDots();
+  };
+  const prepareDragImage = direction => {
+    if (!dragImage || gallery.length < 2) return;
+    dragDirection = direction;
+    dragImage.src = gallery[(galleryIndex + direction + gallery.length) % gallery.length];
+    dragImage.alt = `${product.name} image ${(galleryIndex + direction + gallery.length) % gallery.length + 1}`;
+    dragImage.style.visibility = "visible";
+    dragImage.style.transform = `translate3d(${direction * 100}%, 0, 0)`;
+  };
+  const finishDrag = shouldChange => {
+    if (!galleryStage || !dragDirection) return;
+    const direction = dragDirection;
+    image.style.transition = "transform 260ms cubic-bezier(.22,.8,.24,1)";
+    dragImage.style.transition = "transform 260ms cubic-bezier(.22,.8,.24,1)";
+    image.style.transform = shouldChange ? `translate3d(${-direction * 100}%, 0, 0)` : "translate3d(0, 0, 0)";
+    dragImage.style.transform = shouldChange ? "translate3d(0, 0, 0)" : `translate3d(${direction * 100}%, 0, 0)`;
+    window.setTimeout(() => {
+      if (shouldChange) galleryIndex = (galleryIndex + direction + gallery.length) % gallery.length;
+      image.src = gallery[galleryIndex];
+      image.alt = `${product.name} image ${galleryIndex + 1}`;
+      resetTrack();
+      updateDots();
+    }, 270);
+  };
   $("[data-product-name]").textContent = product.name;
   $("[data-product-description]").textContent = product.description;
   $("[data-product-pieces]").textContent = `${product.pieces} brownies per box`;
@@ -24,22 +67,46 @@ else {
   $("[data-gallery-prev]").onclick = () => show(galleryIndex - 1);
   $("[data-gallery-next]").onclick = () => show(galleryIndex + 1);
   $("[data-gallery-dots]").onclick = event => { if (event.target.dataset.galleryDot !== undefined) show(Number(event.target.dataset.galleryDot)); };
-  galleryElement?.addEventListener("pointerdown", event => {
+  galleryStage?.addEventListener("pointerdown", event => {
     if (event.target.closest("button")) return;
-    swipeStartX = event.clientX;
-    swipeStartY = event.clientY;
-    swipePointerId = event.pointerId;
-    galleryElement.setPointerCapture?.(event.pointerId);
+    pointerId = event.pointerId;
+    startX = event.clientX;
+    startY = event.clientY;
+    dragX = 0;
+    dragDirection = 0;
+    isDragging = true;
+    isHorizontal = false;
+    galleryStage.setPointerCapture?.(event.pointerId);
   });
-  galleryElement?.addEventListener("pointerup", event => {
-    if (event.pointerId !== swipePointerId) return;
-    const deltaX = event.clientX - swipeStartX;
-    const deltaY = event.clientY - swipeStartY;
-    swipePointerId = null;
-    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
-    show(galleryIndex + (deltaX < 0 ? 1 : -1));
+  galleryStage?.addEventListener("pointermove", event => {
+    if (!isDragging || event.pointerId !== pointerId) return;
+    const deltaX = event.clientX - startX;
+    const deltaY = event.clientY - startY;
+    if (!isHorizontal && Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) return;
+    if (!isHorizontal) {
+      if (Math.abs(deltaY) > Math.abs(deltaX)) { isDragging = false; galleryStage.releasePointerCapture?.(event.pointerId); return; }
+      isHorizontal = true;
+      galleryStage.classList.add("is-dragging");
+    }
+    event.preventDefault();
+    dragX = deltaX;
+    const direction = deltaX < 0 ? 1 : -1;
+    if (direction !== dragDirection) prepareDragImage(direction);
+    image.style.transform = `translate3d(${dragX}px, 0, 0)`;
+    dragImage.style.transform = `translate3d(calc(${direction * 100}% + ${dragX}px), 0, 0)`;
   });
-  galleryElement?.addEventListener("pointercancel", () => { swipePointerId = null; });
+  const endDrag = event => {
+    if (event.pointerId !== pointerId) return;
+    galleryStage.releasePointerCapture?.(event.pointerId);
+    pointerId = null;
+    if (!isHorizontal) { isDragging = false; return; }
+    isDragging = false;
+    galleryStage.classList.remove("is-dragging");
+    const threshold = galleryStage.getBoundingClientRect().width * .22;
+    finishDrag(Math.abs(dragX) > Math.max(45, threshold));
+  };
+  galleryStage?.addEventListener("pointerup", endDrag);
+  galleryStage?.addEventListener("pointercancel", endDrag);
 
   const renderFields = () => {
     const quantity = Number($("[data-box-qty-value]").textContent);
