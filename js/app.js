@@ -40,12 +40,40 @@ function renderCart() {
   $("[data-checkout]")?.addEventListener("click", () => { location.href = "checkout.html"; });
 }
 
-function openCart() { $(".cart-drawer")?.classList.add("is-open"); $(".drawer-backdrop")?.classList.add("is-open"); renderCart(); }
+function decorateCartEditors() {
+  const boxes = Cart.detailed();
+  $$('.cart-item').forEach(item => {
+    if (item.querySelector('[data-update-cart-item]')) return;
+    const box = boxes.find(entry => entry.uid === item.dataset.uid);
+    if (!box) return;
+    const editor = document.createElement('fieldset');
+    editor.className = 'cart-addons-editor';
+    editor.innerHTML = `<legend>Edit add-ons</legend>${ADD_ONS.map(addOn => `<label><input type="radio" name="cart-addon-${box.uid}" data-cart-addon value="${addOn.id}" ${box.addOns?.includes(addOn.id) ? 'checked' : ''}><span>${escapeHtml(addOn.name)} <b>+${money(addOn.price)}</b></span></label>`).join('')}`;
+    const update = document.createElement('button');
+    update.type = 'button';
+    update.className = 'cart-update';
+    update.dataset.updateCartItem = '';
+    update.textContent = 'Update';
+    update.onclick = () => {
+      const addOns = [...item.querySelectorAll('[data-cart-addon]:checked')].map(input => input.value);
+      Cart.update(item.dataset.uid, item.querySelector('[data-edit-sentence]')?.value || '', addOns);
+      update.textContent = 'Updated';
+      window.setTimeout(() => { if (update.isConnected) update.textContent = 'Update'; }, 1200);
+    };
+    item.querySelector('.qty')?.before(editor);
+    item.querySelector('.qty')?.after(update);
+  });
+}
+
+function openCart() { $(".cart-drawer")?.classList.add("is-open"); $(".drawer-backdrop")?.classList.add("is-open"); renderCart(); decorateCartEditors(); }
 function closeCart() { $(".cart-drawer")?.classList.remove("is-open"); $(".drawer-backdrop")?.classList.remove("is-open"); }
 
-Cart.changed = renderCart;
+Cart.changed = () => { renderCart(); decorateCartEditors(); };
 renderProducts();
 renderCart();
+const cartEditorObserver = new MutationObserver(decorateCartEditors);
+cartEditorObserver.observe($("[data-cart-content]") || document.body, { childList: true, subtree: true });
+decorateCartEditors();
 if (new URLSearchParams(location.search).get("cart") === "open" && Cart.count()) openCart();
 $$('[data-open-cart]').forEach(button => button.addEventListener("click", openCart));
 $$('[data-close-cart]').forEach(button => button.onclick = closeCart);
