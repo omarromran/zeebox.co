@@ -21,7 +21,9 @@ else {
   let dragDirection = 0;
   let isDragging = false;
   let isHorizontal = false;
-  gallery.slice(1).forEach(src => { const preload = new Image(); preload.src = src; });
+  let stageWidth = 0;
+  let frameId = 0;
+  gallery.slice(1).forEach(src => { const preload = new Image(); preload.decoding = "async"; preload.src = src; });
   const updateDots = () => { $("[data-gallery-dots]").innerHTML = gallery.map((_, i) => `<button type="button" data-gallery-dot="${i}" class="${i === galleryIndex ? "is-active" : ""}" aria-label="Show image ${i + 1}"></button>`).join(""); };
   const resetTrack = () => {
     image.style.transition = "none";
@@ -69,6 +71,7 @@ else {
   $("[data-gallery-dots]").onclick = event => { if (event.target.dataset.galleryDot !== undefined) show(Number(event.target.dataset.galleryDot)); };
   galleryStage?.addEventListener("pointerdown", event => {
     if (event.target.closest("button")) return;
+    stageWidth = galleryStage.clientWidth;
     pointerId = event.pointerId;
     startX = event.clientX;
     startY = event.clientY;
@@ -92,13 +95,18 @@ else {
     dragX = deltaX;
     const direction = deltaX < 0 ? 1 : -1;
     if (direction !== dragDirection) prepareDragImage(direction);
-    image.style.transform = `translate3d(${dragX}px, 0, 0)`;
-    dragImage.style.transform = `translate3d(calc(${direction * 100}% + ${dragX}px), 0, 0)`;
-  });
+    if (frameId) return;
+    frameId = requestAnimationFrame(() => {
+      frameId = 0;
+      image.style.transform = `translate3d(${dragX}px, 0, 0)`;
+      dragImage.style.transform = `translate3d(${dragDirection * stageWidth + dragX}px, 0, 0)`;
+    });
+  }, { passive: false });
   const endDrag = event => {
     if (event.pointerId !== pointerId) return;
     galleryStage.releasePointerCapture?.(event.pointerId);
     pointerId = null;
+    if (frameId) { cancelAnimationFrame(frameId); frameId = 0; }
     if (!isHorizontal) { isDragging = false; return; }
     isDragging = false;
     galleryStage.classList.remove("is-dragging");
